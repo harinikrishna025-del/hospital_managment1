@@ -1,0 +1,477 @@
+<?php
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db   = "hospital_db";
+
+$conn = mysqli_connect($host, $user, $pass, $db);
+
+if (!$conn) {
+    die("Database Connection Failed: " . mysqli_connect_error());
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #0077b6;
+    padding: 20px;
+    color: white;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav {
+    background: #023e8a;
+    padding: 10px;
+}
+
+nav a {
+    color: white;
+    margin: 15px;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    width: 80%;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button {
+    background: #0077b6;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button:hover {
+    background: #023e8a;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th, .table td {
+    padding: 12px;
+    border: 1px solid #ccc;
+}
+
+.table th {
+    background: #0077b6;
+    color: white;
+}
+<?php include("db.php"); ?>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>Hospital Management System</header>
+
+<nav>
+    <a href="index.php">Home</a>
+    <a href="register-patient.php">Register Patient</a>
+    <a href="doctors.php">Doctors</a>
+    <a href="dashboard.php">Dashboard</a>
+</nav>
+
+<div class="container">
+    <h2>Welcome to Our Hospital</h2>
+    <p>
+        This system helps manage patient records, doctor schedules, and hospital administration.
+        Use the navigation menu to get started.
+    </p>
+</div>
+
+</body>
+</html>
+<?php include("db.php"); ?>
+
+<?php
+if (isset($_POST['submit'])) {
+    $name = $_POST['name'];
+    $age = $_POST['age'];
+    $disease = $_POST['disease'];
+    
+    $sql = "INSERT INTO patients (name, age, disease) VALUES ('$name', '$age', '$disease')";
+    mysqli_query($conn, $sql);
+
+    echo "<script>alert('Patient Registered Successfully');</script>";
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register Patient</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>Hospital Management System</header>
+
+<nav>
+    <a href="index.php">Home</a>
+    <a href="register-patient.php">Register Patient</a>
+    <a href="doctors.php">Doctors</a>
+    <a href="dashboard.php">Dashboard</a>
+</nav>
+
+<div class="container">
+    <h2>Register New Patient</h2>
+
+    <form method="POST">
+        <label>Patient Name</label>
+        <input type="text" name="name" required>
+
+        <label>Age</label>
+        <input type="number" name="age" required>
+
+        <label>Disease / Symptoms</label>
+        <input type="text" name="disease" required>
+
+        <button type="submit" name="submit">Register Patient</button>
+    </form>
+</div>
+
+</body>
+</html>
+<?php include("db.php"); ?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctors</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>Hospital Management System</header>
+
+<nav>
+    <a href="index.php">Home</a>
+    <a href="register-patient.php">Register Patient</a>
+    <a href="doctors.php">Doctors</a>
+    <a href="dashboard.php">Dashboard</a>
+</nav>
+
+<div class="container">
+    <h2>Our Doctors</h2>
+
+    <table class="table">
+        <tr>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Phone</th>
+        </tr>
+        
+        <tr>
+            <td>Dr. John Smith</td>
+            <td>Cardiologist</td>
+            <td>9876543210</td>
+        </tr>
+
+        <tr>
+            <td>Dr. Maria James</td>
+            <td>Neurologist</td>
+            <td>9876543221</td>
+        </tr>
+
+        <tr>
+            <td>Dr. Samuel Grey</td>
+            <td>Orthopedic</td>
+            <td>9876543232</td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>
+<?php include("db.php"); ?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>Hospital Management System</header>
+
+<nav>
+    <a href="index.php">Home</a>
+    <a href="register-patient.php">Register Patient</a>
+    <a href="doctors.php">Doctors</a>
+    <a href="dashboard.php">Dashboard</a>
+</nav>
+
+<div class="container">
+    <h2>Hospital Dashboard</h2>
+
+    <h3>Registered Patients</h3>
+
+    <table class="table">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Disease</th>
+        </tr>
+
+        <?php
+            $result = mysqli_query($conn, "SELECT * FROM patients");
+
+            while ($row = mysqli_fetch_assoc($result)) {
+                echo "<tr>
+                        <td>".$row['id']."</td>
+                        <td>".$row['name']."</td>
+                        <td>".$row['age']."</td>
+                        <td>".$row['disease']."</td>
+                      </tr>";
+            }
+        ?>
+    </table>
+</div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo"><i class="fa fa-hospital"></i> HMS</h2>
+
+        <ul class="menu">
+            <li class="active"><i class="fa fa-dashboard"></i> Dashboard</li>
+            <li><i class="fa fa-user-doctor"></i> Doctors</li>
+            <li><i class="fa fa-users"></i> Patients</li>
+            <li><i class="fa fa-calendar"></i> Appointments</li>
+            <li><i class="fa fa-file-medical"></i> Reports</li>
+            <li><i class="fa fa-gear"></i> Settings</li>
+        </ul>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="main">
+
+        <header class="topbar">
+            <h2>Dashboard</h2>
+            <input type="text" placeholder="Search...">
+        </header>
+
+        <!-- Cards -->
+        <div class="cards">
+            <div class="card">
+                <i class="fa fa-user-doctor"></i>
+                <h3>25</h3>
+                <p>Available Doctors</p>
+            </div>
+
+            <div class="card">
+                <i class="fa fa-users"></i>
+                <h3>180</h3>
+                <p>Patients Today</p>
+            </div>
+
+            <div class="card">
+                <i class="fa fa-calendar"></i>
+                <h3>38</h3>
+                <p>Appointments</p>
+            </div>
+
+            <div class="card">
+                <i class="fa fa-bed"></i>
+                <h3>12</h3>
+                <p>ICU Beds Occupied</p>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-section">
+            <h3>Recent Appointments</h3>
+            <table>
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+
+                <tr>
+                    <td>Harini</td>
+                    <td>Dr. Kumar</td>
+                    <td>20 Nov 2025</td>
+                    <td><span class="status completed">Completed</span></td>
+                </tr>
+
+                <tr>
+                    <td>Raghav</td>
+                    <td>Dr. Neha</td>
+                    <td>20 Nov 2025</td>
+                    <td><span class="status pending">Pending</span></td>
+                </tr>
+
+                <tr>
+                    <td>Ravi</td>
+                    <td>Dr. Manoj</td>
+                    <td>19 Nov 2025</td>
+                    <td><span class="status cancelled">Cancelled</span></td>
+                </tr>
+
+            </table>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>
+* {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+}
+
+.container {
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: #1e1e2d;
+    height: 100vh;
+    color: white;
+    padding: 20px;
+}
+
+.logo {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 30px;
+}
+
+.menu {
+    list-style: none;
+}
+
+.menu li {
+    padding: 12px;
+    margin: 8px 0;
+    background: #29293d;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.menu li.active,
+.menu li:hover {
+    background: #3d3d5c;
+}
+
+/* Main Content */
+.main {
+    flex: 1;
+    padding: 20px;
+}
+
+/* Topbar */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.topbar input {
+    padding: 8px;
+    width: 200px;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.card i {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #4a6cf7;
+}
+
+/* Table */
+.table-section {
+    margin-top: 30px;
+}
+
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: white;
+}
+
+.completed { background: green; }
+.pending { background: orange; }
+.cancelled { background: red; }
